@@ -1,17 +1,10 @@
 #基本信息
 Lite基本语法，命名为LiteXML，是一个基于XML的基本模板语法聚合，包括最基本的模板功能。
-
-##基本语法名称空间
-默认前缀是c。支持的标签有 :
-
-    if	else	choose	for	var	def
-
-##支持模式
-    LiteXML支持标记，属性和文本三种模式，这里为了简单起见，只列出标记模式。
+基本语法对应的命名空间默认前缀是c。支持的标签有 : <c:if> <c:else> <c:choose> <c:for> <c:var> <c:def>
+支持标记，属性和文本三种模式，这里为了简单起见，只列出标记模式。
 
 #表达式输出语法
 ###自动编码输出
-
 ####示例:
 
     ${user.name}。
@@ -24,7 +17,7 @@ Lite基本语法，命名为LiteXML，是一个基于XML的基本模板语法聚
     ##### 模版表达式求值行为：
 表达式求值过程中是一个读取变量/常量，并可能对其做一些运算处理，返回一个唯一值的过程。
 
-###不编码直接输出
+###不编码直接输出(谨慎使用)
 ####示例
 
     $!{user.name}
@@ -36,10 +29,12 @@ Lite基本语法，命名为LiteXML，是一个基于XML的基本模板语法聚
 
 ###属性内表达式
 ####示例:
-<input type="button"
+
+    <input type="button"
         class="prefix-${className}"
         onclick="${clickScript}"
         onmouseover="${overScript}"/>
+
 功能:
 输出表达式值（自动编码），与自动编码输出不同的是，如果属性值不包含静态文本，仅有一个表达式且表达式值为null，则整个节点将不被输出。
 说明:
@@ -54,6 +49,7 @@ Lite基本语法，命名为LiteXML，是一个基于XML的基本模板语法聚
     <c:if test="${index == 0}">[${index},</c:if>
     <c:else test="${index == end}">${index}]</c:else>
     <c:else>${index},</c:else>
+
 ##选择标签
 示例:
 
@@ -108,12 +104,14 @@ else 标记说明：
     <c:var name="myName" >
         ${user.firstName} ${user.lastName}
     </c:var>
+
 功能：
   定义变量，变量名称是name属性，内容来自子节点输出的文本。
 
 ## 模板函数定义标签
   模板中常见一些重复的逻辑，我们需要重用代码，编写模板函数是一种有效的用模板来扩充模板系统内置函数，做好代码重用的方法。
 示例：
+
     <!-- 这里的内容会编译成文本处理函数，将插入到模板的默认变量集中 -->
     <c:def name="userRow(user)">
         <tr>
