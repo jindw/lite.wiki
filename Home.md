@@ -115,16 +115,20 @@ else 标记说明：
 
 ## 文件包含语法(预处理)
 实例（全文件包含）：
+    
     <c:include path="test.tpl"/>
 
 属性表：
+
     * path 指定包含的目标文件
 
 ### css3 选择器 选择片段包含
 
 实例：
+    
     <c:include path="test.tpl" selector="h2,p,*[id='content']"/>
 
 属性表：
+
     * path 指定包含的目标文件
     * selector 指定css3 选择器， 可同时指定多个选择器(用',' 分割)。 系统将一次包含全部命中的选择器。 
