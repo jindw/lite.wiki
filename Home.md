@@ -26,7 +26,7 @@ Example:
     </c:for>
     <c:else>no record available!!</c:else>
 ```
-##Variable declaration
+##Variable Declaration Tag
 
 Example1:(via value expression)
 ```xml
@@ -38,7 +38,7 @@ Example2:(via child nodes)
         ${user.firstName} ${user.lastName}
     </c:var>
 ```
-## Function declaration
+## Function Declaration Tag
 
 Example:
 ```xml
@@ -57,7 +57,7 @@ Example:
     </table>
 ```
 
-## File include
+## File Include Tag
 Example1: (Full file include)
 ```xml
     <c:include path="test.tpl"/>
@@ -71,7 +71,7 @@ Example2: (partly file include by xpath)
 ```xml
     <c:include path="test.tpl" xpath="body/*"/>
 ```
-##template extends
+##Template Extends Tag
 Example1：
 ```xml
     <!-- the current.html -->
